@@ -181,136 +181,489 @@ footer a {
 }
 
 /* ABOUT PAGE */
+.reading-progress[hidden],
+.challenge-result[hidden] {
+    display: none;
+}
+
+.reading-progress {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #211a32;
+    pointer-events: none;
+}
+
+.reading-progress span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: #c49aff;
+    transition: transform 100ms linear;
+    will-change: transform;
+}
 
 .about-page {
-    padding: 50px 10%;
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    padding: 52px 7% 20px;
 }
 
 .about-hero {
-    padding: 65px 45px;
-    margin-bottom: 55px;
-    border-radius: 18px;
-    background: linear-gradient(135deg, #211a32, #11111b);
+    padding: 56px clamp(24px, 5vw, 58px);
     border: 1px solid #393047;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #211a32, #11111b 78%);
+}
+
+.profile-hero {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 70px;
+}
+
+.profile-hero::after {
+    position: absolute;
+    right: 7%;
+    bottom: -90px;
+    width: 250px;
+    height: 250px;
+    border: 1px solid #c49aff35;
+    border-radius: 50%;
+    box-shadow: 0 0 0 28px #c49aff0a, 0 0 0 58px #c49aff08;
+    content: "";
+    pointer-events: none;
 }
 
 .about-hero h1,
 .about-hero h2 {
-    font-size: 38px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
+    font-size: 42px;
+    line-height: 1.2;
 }
 
 .about-hero p:not(.greeting) {
-    color: #c2bfd0;
     max-width: 750px;
+    color: #c2bfd0;
     font-size: 17px;
 }
 
+.profile-link {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 24px;
+    color: #d1b7ff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.profile-link span {
+    font-size: 20px;
+}
+
 .about-section {
-    margin-bottom: 65px;
+    margin-bottom: 72px;
+    scroll-margin-top: 24px;
 }
 
 .about-section h2 {
-    font-size: 29px;
     margin-bottom: 25px;
+    font-size: 30px;
+    line-height: 1.25;
 }
 
-/* INFORMATION CARDS */
-
-.info-grid {
+.achievement-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
 }
 
-.info-card,
-.experience-card {
-    background: #171722;
-    border: 1px solid #302d3c;
-    padding: 25px;
+.achievement-badge {
+    display: flex;
+    min-height: 132px;
+    gap: 16px;
+    align-items: center;
+    padding: 23px;
+    border: 1px solid #51406d;
     border-radius: 12px;
-    margin-bottom: 15px;
-    transition: 0.3s;
+    background: linear-gradient(145deg, #211a32, #171722 75%);
 }
 
-.info-card:hover,
-.experience-card:hover {
-    border-color: #a77be8;
-    transform: translateY(-4px);
+.badge-mark {
+    display: grid;
+    width: 44px;
+    aspect-ratio: 1;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid #a77be8;
+    border-radius: 50%;
+    color: #d1b7ff;
+    font-size: 12px;
+    font-weight: 700;
 }
 
-.info-card h3,
-.experience-card h3 {
-    color: #c49aff;
-    font-size: 20px;
-    margin-bottom: 10px;
+.achievement-badge h3 {
+    margin-bottom: 7px;
+    color: #e1ccff;
+    font-size: 22px;
 }
 
-.info-card p,
-.experience-card p {
+.achievement-badge h3 span {
+    color: #c2bfd0;
+    font-size: 16px;
+}
+
+.achievement-badge p,
+.timeline-entry > p:not(.timeline-date) {
     color: #b9b9c8;
     font-size: 15px;
 }
 
-/* LANGUAGES */
-
-.language-list {
-    max-width: 650px;
-}
-
-.language-item {
+.timeline-controls,
+.skill-categories {
     display: flex;
-    justify-content: space-between;
-    padding: 17px 20px;
-    margin-bottom: 12px;
-    background: #171722;
-    border: 1px solid #302d3c;
-    border-radius: 9px;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 17px;
 }
 
-.language-item span:last-child {
+.filter-button,
+.skill-option,
+.challenge-button {
+    min-height: 42px;
+    padding: 9px 16px;
+    border: 1px solid #51406d;
+    border-radius: 7px;
+    background: #171722;
+    color: #d1c9df;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.filter-button:hover,
+.skill-option:hover,
+.challenge-button:hover {
+    border-color: #c49aff;
+    color: #ffffff;
+}
+
+.filter-button.is-active,
+.skill-option.is-selected {
+    border-color: #a77be8;
+    background: #302342;
+    color: #ffffff;
+}
+
+.filter-button:focus-visible,
+.skill-option:focus-visible,
+.challenge-button:focus-visible,
+.profile-link:focus-visible,
+.navbar a:focus-visible,
+footer a:focus-visible {
+    outline: 3px solid #e1ccff;
+    outline-offset: 3px;
+}
+
+.timeline-count {
+    min-height: 24px;
+    margin-bottom: 10px;
+    color: #9999aa;
+    font-size: 13px;
+}
+
+.timeline-list {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0 0 0 24px;
+    border-left: 1px solid #51406d;
+    list-style: none;
+}
+
+.timeline-item {
+    position: relative;
+}
+
+.timeline-item::before {
+    position: absolute;
+    top: 24px;
+    left: -30px;
+    width: 11px;
+    height: 11px;
+    border: 2px solid #c49aff;
+    border-radius: 50%;
+    background: #0d0d14;
+    content: "";
+}
+
+.timeline-controls[hidden],
+.skill-categories[hidden],
+.timeline-item[hidden],
+.skill-options[hidden],
+.challenge-interactive[hidden],
+.challenge-actions [hidden] {
+    display: none;
+}
+
+.timeline-entry {
+    padding: 20px 23px;
+    border: 1px solid #302d3c;
+    border-radius: 10px;
+    background: #171722;
+}
+
+.timeline-entry h3 {
+    margin-bottom: 7px;
     color: #c49aff;
+    font-size: 20px;
+}
+
+.timeline-date {
+    margin-bottom: 7px;
+    color: #d1b7ff;
+    font-size: 13px;
     font-weight: 600;
 }
 
-/* EXPERIENCE */
-
-.experience-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.experience-card {
-    margin-bottom: 0;
-}
-
 .experience-place {
+    margin-bottom: 8px;
     color: #c49aff !important;
-    margin-bottom: 14px;
+    font-size: 14px !important;
 }
-
-/* PERSONAL SKILLS */
 
 .skill-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 8px;
+    margin-top: 17px;
 }
 
 .skill-tags span {
-    padding: 11px 19px;
-    border-radius: 30px;
-    background: #211a32;
+    padding: 6px 10px;
     border: 1px solid #51406d;
+    border-radius: 5px;
+    background: #211a32;
     color: #d1b7ff;
-    font-size: 14px;
+    font-size: 13px;
 }
 
-/* FUTURE SECTION */
+.skill-explorer {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.8fr);
+    gap: 28px;
+    padding: 24px;
+    border: 1px solid #302d3c;
+    border-radius: 12px;
+    background: #14141e;
+}
+
+.skill-categories {
+    margin-bottom: 20px;
+}
+
+.skill-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.skill-detail {
+    min-height: 148px;
+    padding: 20px;
+    border-left: 1px solid #393047;
+}
+
+.detail-label {
+    margin-bottom: 12px;
+    color: #a99bbd;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.skill-detail h3 {
+    margin-bottom: 8px;
+    color: #d1b7ff;
+    font-size: 21px;
+}
+
+.skill-detail p:last-child {
+    color: #b9b9c8;
+    font-size: 15px;
+}
+
+.challenge-section {
+    padding-top: 8px;
+}
+
+.challenge-heading {
+    display: flex;
+    gap: 20px;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.challenge-heading h2 {
+    margin-bottom: 0;
+}
+
+.challenge-note {
+    max-width: 270px;
+    color: #9999aa;
+    font-size: 13px;
+}
+
+.challenge-panel {
+    padding: clamp(22px, 4vw, 34px);
+    border: 1px solid #51406d;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #211a32, #171722 72%);
+}
+
+.challenge-result {
+    display: grid;
+    justify-items: center;
+    padding: clamp(22px, 5vw, 42px);
+    border: 1px solid #51406d;
+    border-radius: 9px;
+    background: #171722;
+    text-align: center;
+}
+
+.result-eyebrow {
+    margin-bottom: 8px;
+    color: #c49aff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.challenge-result h3 {
+    margin-bottom: 8px;
+    font-size: 24px;
+}
+
+.result-score {
+    margin-bottom: 10px;
+    color: #e1ccff;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.result-message {
+    max-width: 440px;
+    margin-bottom: 22px;
+    color: #c9c7d3;
+}
+
+.challenge-fallback > p {
+    margin-bottom: 16px;
+    color: #b9b9c8;
+}
+
+.challenge-fallback details {
+    padding: 14px 0;
+    border-top: 1px solid #393047;
+}
+
+.challenge-fallback summary {
+    color: #e1ccff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.challenge-fallback details p {
+    margin-top: 10px;
+    color: #c9c7d3;
+}
+
+.challenge-progress {
+    margin-bottom: 13px;
+    color: #d1b7ff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.challenge-question {
+    margin-bottom: 20px;
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+.challenge-options {
+    display: grid;
+    gap: 10px;
+}
+
+.challenge-answer {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    border: 1px solid #51406d;
+    border-radius: 7px;
+    background: #11111b;
+    color: #e5e1ed;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.challenge-answer:hover:not(:disabled),
+.challenge-answer:focus-visible {
+    border-color: #c49aff;
+    outline: 2px solid #c49aff;
+    outline-offset: 2px;
+}
+
+.challenge-answer:disabled {
+    cursor: default;
+}
+
+.challenge-answer.is-correct {
+    border-color: #76c89a;
+    background: #173326;
+}
+
+.challenge-answer.is-incorrect {
+    border-color: #e39b9b;
+    background: #3a2025;
+}
+
+.challenge-feedback {
+    min-height: 27px;
+    margin-top: 16px;
+    color: #d4cedf;
+}
+
+.challenge-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.challenge-button {
+    border-color: #a77be8;
+    background: #302342;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.challenge-restart {
+    background: transparent;
+}
 
 .future-section {
-    margin-top: 50px;
+    margin-top: 0;
     text-align: center;
 }
 
@@ -318,16 +671,21 @@ footer a {
     margin: auto;
 }
 
-/* MOBILE RESPONSIVENESS */
-
 @media (max-width: 768px) {
-
     .about-page {
-        padding: 35px 6%;
+        padding: 32px 6% 12px;
     }
 
-    .about-hero {
-        padding: 35px 22px;
+    .profile-hero {
+        margin-bottom: 54px;
+    }
+
+    .about-section {
+        margin-bottom: 56px;
+    }
+
+    .about-section h2 {
+        font-size: 25px;
     }
 
     .about-hero h1,
@@ -335,16 +693,73 @@ footer a {
         font-size: 29px;
     }
 
-    .info-grid,
-    .experience-list {
+    .achievement-grid {
         grid-template-columns: 1fr;
     }
 
-    .about-section h2 {
-        font-size: 25px;
+    .achievement-badge {
+        min-height: 108px;
     }
 
-    .language-item {
-        gap: 15px;
+    .skill-explorer {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 18px;
+    }
+
+    .skill-detail {
+        min-height: 0;
+        padding: 18px 0 0;
+        border-top: 1px solid #393047;
+        border-left: 0;
+    }
+
+    .challenge-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .challenge-note {
+        max-width: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .about-page {
+        padding-right: 5%;
+        padding-left: 5%;
+    }
+
+    .timeline-list {
+        padding-left: 18px;
+    }
+
+    .timeline-item::before {
+        left: -24px;
+    }
+
+    .timeline-entry {
+        padding: 17px;
+    }
+
+    .timeline-controls,
+    .skill-categories {
+        gap: 7px;
+    }
+
+    .filter-button,
+    .skill-option {
+        padding-right: 11px;
+        padding-left: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }

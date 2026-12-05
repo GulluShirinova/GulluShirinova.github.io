@@ -17,354 +17,246 @@
 
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
+            <li><a href="about.html" aria-current="page">About</a></li>
             <li><a href="projects.html">Projects</a></li>
         </ul>
     </nav>
 </header>
 
+<div class="reading-progress" id="reading-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+    <span id="reading-progress-fill" aria-hidden="true"></span>
+</div>
+
 <main class="about-page">
-
-    <!-- INTRODUCTION -->
-
-    <section class="about-hero">
+    <section class="about-hero profile-hero" aria-labelledby="about-title">
         <p class="greeting">A LITTLE ABOUT ME</p>
-
-        <h1>Learning. Leading. Growing.</h1>
-
+        <h1 id="about-title">Learning. Leading. Growing.</h1>
         <p>
             I am Gullu Shirinova, an Information Technologies
             student at ADA University. I am interested in
             technology, cybersecurity, personal development,
             and making a positive contribution to society.
         </p>
+        <a class="profile-link" href="#journey">Explore my journey <span aria-hidden="true">↓</span></a>
     </section>
 
-
-    <!-- ACADEMIC ACHIEVEMENTS -->
-
-    <section class="about-section">
-
-        <p class="greeting">MY JOURNEY</p>
-        <h2>Academic Achievements</h2>
-
-        <div class="info-grid">
-
-            <div class="info-card">
-                <h3>680.3 / 700</h3>
-                <p>University Admission Examination</p>
-            </div>
-
-            <div class="info-card">
-                <h3>300 / 300</h3>
-                <p>Graduation Examination</p>
-            </div>
-
-            <div class="info-card">
-                <h3>1st Place</h3>
-                <p>National Graduation Examination Ranking</p>
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- EDUCATION -->
-
-    <section class="about-section">
-
-        <p class="greeting">EDUCATION</p>
-        <h2>My Academic Background</h2>
-
-        <div class="experience-list">
-
-            <article class="experience-card">
-                <h3>ADA University</h3>
-                <p class="experience-place">2025 – Present</p>
-                <p>
-                    Bachelor of Science in Information Technologies.
-                </p>
+    <section class="about-section" aria-labelledby="achievements-title">
+        <p class="greeting">MILESTONES</p>
+        <h2 id="achievements-title">Academic Achievements</h2>
+        <div class="achievement-grid">
+            <article class="achievement-badge">
+                <span class="badge-mark" aria-hidden="true">01</span>
+                <div><h3>680.3 <span>/ 700</span></h3><p>University Admission Examination</p></div>
             </article>
-
-            <article class="experience-card">
-                <h3>Laçın Çıraqlı Secondary School</h3>
-                <p class="experience-place">2018 – 2025</p>
-                <p>Secondary Education.</p>
+            <article class="achievement-badge">
+                <span class="badge-mark" aria-hidden="true">02</span>
+                <div><h3>300 <span>/ 300</span></h3><p>Graduation Examination</p></div>
             </article>
-
-            <article class="experience-card">
-                <h3>Heydar Aliyev Secondary School No. 2</h3>
-                <p class="experience-place">2014 – 2018</p>
-                <p>
-                    Qazıqumlaq Village, Ujar District, Azerbaijan.
-                </p>
+            <article class="achievement-badge">
+                <span class="badge-mark" aria-hidden="true">03</span>
+                <div><h3>1st Place</h3><p>National Graduation Examination Ranking</p></div>
             </article>
-
         </div>
     </section>
 
+    <section class="about-section" id="journey" aria-labelledby="journey-title">
+        <p class="greeting">EDUCATION & EXPERIENCE</p>
+        <h2 id="journey-title">My Journey</h2>
+        <div class="timeline-controls" role="group" aria-label="Filter journey entries" hidden>
+            <button type="button" class="filter-button is-active" data-timeline-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-button" data-timeline-filter="education" aria-pressed="false">Education</button>
+            <button type="button" class="filter-button" data-timeline-filter="leadership" aria-pressed="false">Leadership</button>
+            <button type="button" class="filter-button" data-timeline-filter="volunteering" aria-pressed="false">Volunteering</button>
+        </div>
+        <p class="timeline-count" id="timeline-count" aria-live="polite">All education and experience entries are shown.</p>
 
-    <!-- TECHNICAL SKILLS -->
+        <ol class="timeline-list" id="timeline-list">
+            <li class="timeline-item" data-category="education">
+                <article class="timeline-entry">
+                    <p class="timeline-date">2025 – Present</p>
+                    <h3>ADA University</h3>
+                    <p>Bachelor of Science in Information Technologies.</p>
+                </article>
+            </li>
+            <li class="timeline-item" data-category="education">
+                <article class="timeline-entry">
+                    <p class="timeline-date">2018 – 2025</p>
+                    <h3>Laçın Çıraqlı Secondary School</h3>
+                    <p>Secondary Education.</p>
+                </article>
+            </li>
+            <li class="timeline-item" data-category="education">
+                <article class="timeline-entry">
+                    <p class="timeline-date">2014 – 2018</p>
+                    <h3>Heydar Aliyev Secondary School No. 2</h3>
+                    <p>Qazıqumlaq Village, Ujar District, Azerbaijan.</p>
+                </article>
+            </li>
+            <li class="timeline-item" data-category="leadership">
+                <article class="timeline-entry">
+                    <p class="experience-place">ADA University</p>
+                    <h3>HR Coordinator — Watchmen</h3>
+                    <p>As an HR Coordinator, I contribute to team coordination, recruitment support, communication and organizational activities. This experience allows me to strengthen my leadership, interpersonal and organizational skills.</p>
+                    <div class="skill-tags" aria-label="Skills used in this role">
+                        <span>Human Resources</span><span>Leadership</span><span>Team Coordination</span><span>Communication</span>
+                    </div>
+                </article>
+            </li>
+            <li class="timeline-item" data-category="volunteering">
+                <article class="timeline-entry">
+                    <h3>Formula 1</h3>
+                    <p class="experience-place">Reserve Volunteer</p>
+                    <p>Participated in Formula 1 volunteering activities as a reserve volunteer.</p>
+                </article>
+            </li>
+            <li class="timeline-item" data-category="volunteering">
+                <article class="timeline-entry">
+                    <p class="timeline-date">2026</p>
+                    <h3>Zəfər Marathon 2026</h3>
+                    <p class="experience-place">Volunteer — BCC</p>
+                    <p>Participated as a volunteer in the 2026 Zəfər Marathon.</p>
+                </article>
+            </li>
+            <li class="timeline-item" data-category="volunteering">
+                <article class="timeline-entry">
+                    <p class="timeline-date">2026</p>
+                    <h3>NEXUS AI</h3>
+                    <p class="experience-place">Event Volunteer | 2026</p>
+                    <p>Participated as a volunteer at the NEXUS AI event.</p>
+                </article>
+            </li>
+            <li class="timeline-item" data-category="volunteering">
+                <article class="timeline-entry">
+                    <p class="timeline-date">2026</p>
+                    <h3>ADA English Language Olympiad</h3>
+                    <p class="experience-place">Volunteer | 2026</p>
+                    <p>Volunteered at the 2026 English Language Olympiad organized by ADA University.</p>
+                </article>
+            </li>
+            <li class="timeline-item" data-category="volunteering">
+                <article class="timeline-entry">
+                    <h3>Gənc Könüllü</h3>
+                    <p class="experience-place">Volunteer Experience</p>
+                    <p>Participating in volunteering activities and community engagement initiatives.</p>
+                </article>
+            </li>
+            <li class="timeline-item" data-category="volunteering">
+                <article class="timeline-entry">
+                    <h3>Surakhani Ship Museum</h3>
+                    <p class="experience-place">Volunteer Experience</p>
+                    <p>Gained experience through volunteering activities in a cultural and educational environment.</p>
+                </article>
+            </li>
+        </ol>
+    </section>
 
-    <section class="about-section">
-
-        <p class="greeting">WHAT I CAN DO</p>
-        <h2>Technical Skills</h2>
-
-        <div class="info-grid">
-
-            <div class="info-card">
-                <h3>Python</h3>
-                <p>
-                    Previous programming experience and
-                    continuously developing my skills.
-                </p>
+    <section class="about-section" aria-labelledby="skills-title">
+        <p class="greeting">A CLOSER LOOK</p>
+        <h2 id="skills-title">Skill Explorer</h2>
+        <div class="skill-explorer">
+            <div class="skill-explorer-main">
+                <div class="skill-categories" role="group" aria-label="Skill categories" hidden>
+                    <button type="button" class="filter-button is-active" data-skill-filter="technical" aria-pressed="true">Technical</button>
+                    <button type="button" class="filter-button" data-skill-filter="personal" aria-pressed="false">Personal</button>
+                    <button type="button" class="filter-button" data-skill-filter="languages" aria-pressed="false">Languages</button>
+                </div>
+                <div class="skill-options" data-skill-category="technical" role="group" aria-label="Technical skills">
+                    <button type="button" class="skill-option is-selected" data-skill-name="Python" data-skill-description="Previous programming experience and continuously developing my skills." aria-pressed="true">Python</button>
+                    <button type="button" class="skill-option" data-skill-name="Microsoft Excel" data-skill-description="Working with formulas, functions, spreadsheets and data." aria-pressed="false">Microsoft Excel</button>
+                    <button type="button" class="skill-option" data-skill-name="Microsoft Word" data-skill-description="Document creation and formatting." aria-pressed="false">Microsoft Word</button>
+                    <button type="button" class="skill-option" data-skill-name="HTML & CSS" data-skill-description="Learning web development through practical portfolio projects." aria-pressed="false">HTML & CSS</button>
+                </div>
+                <div class="skill-options" data-skill-category="personal" role="group" aria-label="Personal skills">
+                    <button type="button" class="skill-option" data-skill-name="Leadership" data-skill-description="Listed among personal skills." aria-pressed="false">Leadership</button>
+                    <button type="button" class="skill-option" data-skill-name="Teamwork" data-skill-description="Listed among personal skills." aria-pressed="false">Teamwork</button>
+                    <button type="button" class="skill-option" data-skill-name="Communication" data-skill-description="Listed among personal skills." aria-pressed="false">Communication</button>
+                    <button type="button" class="skill-option" data-skill-name="Organization" data-skill-description="Listed among personal skills." aria-pressed="false">Organization</button>
+                    <button type="button" class="skill-option" data-skill-name="Time Management" data-skill-description="Listed among personal skills." aria-pressed="false">Time Management</button>
+                    <button type="button" class="skill-option" data-skill-name="Event Coordination" data-skill-description="Listed among personal skills." aria-pressed="false">Event Coordination</button>
+                    <button type="button" class="skill-option" data-skill-name="Problem-Solving" data-skill-description="Listed among personal skills." aria-pressed="false">Problem-Solving</button>
+                    <button type="button" class="skill-option" data-skill-name="Adaptability" data-skill-description="Listed among personal skills." aria-pressed="false">Adaptability</button>
+                </div>
+                <div class="skill-options" data-skill-category="languages" role="group" aria-label="Languages">
+                    <button type="button" class="skill-option" data-skill-name="Azerbaijani" data-skill-description="Native" aria-pressed="false">Azerbaijani</button>
+                    <button type="button" class="skill-option" data-skill-name="English" data-skill-description="B2 – C1" aria-pressed="false">English</button>
+                    <button type="button" class="skill-option" data-skill-name="Turkish" data-skill-description="C1" aria-pressed="false">Turkish</button>
+                    <button type="button" class="skill-option" data-skill-name="Russian" data-skill-description="A1" aria-pressed="false">Russian</button>
+                </div>
             </div>
-
-            <div class="info-card">
-                <h3>Microsoft Excel</h3>
-                <p>
-                    Working with formulas, functions,
-                    spreadsheets and data.
-                </p>
-            </div>
-
-            <div class="info-card">
-                <h3>Microsoft Word</h3>
-                <p>
-                    Document creation and formatting.
-                </p>
-            </div>
-
-            <div class="info-card">
-                <h3>HTML & CSS</h3>
-                <p>
-                    Learning web development through
-                    practical portfolio projects.
-                </p>
-            </div>
-
+            <aside class="skill-detail" aria-live="polite" aria-atomic="true">
+                <p class="detail-label">SELECTED SKILL</p>
+                <h3 id="skill-detail-title">Python</h3>
+                <p id="skill-detail-description">Previous programming experience and continuously developing my skills.</p>
+            </aside>
         </div>
     </section>
 
-
-    <!-- LANGUAGES -->
-
-    <section class="about-section">
-
-        <p class="greeting">COMMUNICATION</p>
-        <h2>Languages</h2>
-
-        <div class="language-list">
-
-            <div class="language-item">
-                <span>Azerbaijani</span>
-                <span>Native</span>
+    <section class="about-section challenge-section" aria-labelledby="challenge-title">
+        <div class="challenge-heading">
+            <div>
+                <p class="greeting">A QUICK PRACTICE ROUND</p>
+                <h2 id="challenge-title">Square Algorithm Mini Challenge</h2>
             </div>
-
-            <div class="language-item">
-                <span>English</span>
-                <span>B2 – C1</span>
+            <p class="challenge-note">Practice the Square Algorithm mentioned in my Hour of Code project.</p>
+        </div>
+        <div class="challenge-panel">
+            <div class="challenge-fallback">
+                <p>This short practice activity works with or without JavaScript. Open a question to check its answer.</p>
+                <details>
+                    <summary>How many equal sides does a square have?</summary>
+                    <p>A square has four equal sides.</p>
+                </details>
+                <details>
+                    <summary>What turn makes a square corner?</summary>
+                    <p>A 90-degree turn makes each corner.</p>
+                </details>
+                <details>
+                    <summary>Which steps can draw a square?</summary>
+                    <p>Repeat four times: move forward the same distance, then turn 90 degrees.</p>
+                </details>
             </div>
-
-            <div class="language-item">
-                <span>Turkish</span>
-                <span>C1</span>
+            <div class="challenge-interactive" id="challenge" data-challenge hidden>
+                <div class="challenge-stage" id="challenge-stage">
+                    <p class="challenge-progress" id="challenge-progress" aria-live="polite"></p>
+                    <h3 class="challenge-question" id="challenge-question" tabindex="-1" aria-live="polite"></h3>
+                    <div class="challenge-options" id="challenge-options" role="group" aria-label="Answer choices"></div>
+                    <p class="challenge-feedback" id="challenge-feedback" role="status" aria-live="polite"></p>
+                    <div class="challenge-actions">
+                        <button type="button" class="challenge-button" id="challenge-next" hidden>Next question</button>
+                    </div>
+                </div>
+                <div class="challenge-result" id="challenge-result" role="region" aria-labelledby="challenge-result-title" hidden>
+                    <p class="result-eyebrow">ROUND COMPLETE</p>
+                    <h3 id="challenge-result-title" tabindex="-1">Your result</h3>
+                    <p class="result-score" id="challenge-score" aria-live="polite"></p>
+                    <p class="result-message" id="challenge-result-message"></p>
+                    <button type="button" class="challenge-button" id="challenge-restart">Try Again</button>
+                </div>
             </div>
-
-            <div class="language-item">
-                <span>Russian</span>
-                <span>A1</span>
-            </div>
-
         </div>
     </section>
 
-
-    <!-- LEADERSHIP EXPERIENCE -->
-
-    <section class="about-section">
-
-        <p class="greeting">LEADERSHIP EXPERIENCE</p>
-        <h2>Leadership & Responsibility</h2>
-
-        <article class="experience-card">
-
-            <p class="experience-place">ADA University</p>
-
-            <h3>HR Coordinator — Watchmen</h3>
-
+    <section class="about-section" aria-labelledby="future-title">
+        <div class="about-hero future-section">
+            <p class="greeting">LOOKING AHEAD</p>
+            <h2 id="future-title">My Future in Technology</h2>
             <p>
-                As an HR Coordinator, I contribute to team
-                coordination, recruitment support, communication
-                and organizational activities. This experience
-                allows me to strengthen my leadership,
-                interpersonal and organizational skills.
+                My goal is to become a cybersecurity specialist,
+                gain experience with different companies and
+                use technology to solve real-world problems.
+                I believe that continuous learning, teamwork
+                and meaningful experiences are essential
+                for personal and professional growth.
             </p>
-
-            <div class="skill-tags">
-                <span>Human Resources</span>
-                <span>Leadership</span>
-                <span>Team Coordination</span>
-                <span>Communication</span>
-            </div>
-
-        </article>
-
-    </section>
-
-
-    <!-- VOLUNTEERING EXPERIENCE -->
-
-    <section class="about-section">
-
-        <p class="greeting">COMMUNITY ENGAGEMENT</p>
-        <h2>Volunteering Experience</h2>
-
-        <div class="experience-list">
-
-            <article class="experience-card">
-                <h3>Formula 1</h3>
-
-                <p class="experience-place">
-                    Reserve Volunteer
-                </p>
-
-                <p>
-                    Participated in Formula 1 volunteering
-                    activities as a reserve volunteer.
-                </p>
-            </article>
-
-
-            <article class="experience-card">
-                <h3>Zəfər Marathon 2026</h3>
-
-                <p class="experience-place">
-                    Volunteer — BCC
-                </p>
-
-                <p>
-                    Participated as a volunteer in
-                    the 2026 Zəfər Marathon.
-                </p>
-            </article>
-
-
-            <article class="experience-card">
-                <h3>NEXUS AI</h3>
-
-                <p class="experience-place">
-                    Event Volunteer | 2026
-                </p>
-
-                <p>
-                    Participated as a volunteer at
-                    the NEXUS AI event.
-                </p>
-            </article>
-
-
-            <article class="experience-card">
-                <h3>ADA English Language Olympiad</h3>
-
-                <p class="experience-place">
-                    Volunteer | 2026
-                </p>
-
-                <p>
-                    Volunteered at the 2026 English Language
-                    Olympiad organized by ADA University.
-                </p>
-            </article>
-
-
-            <article class="experience-card">
-                <h3>Gənc Könüllü</h3>
-
-                <p class="experience-place">
-                    Volunteer Experience
-                </p>
-
-                <p>
-                    Participating in volunteering activities
-                    and community engagement initiatives.
-                </p>
-            </article>
-
-
-            <article class="experience-card">
-                <h3>Surakhani Ship Museum</h3>
-
-                <p class="experience-place">
-                    Volunteer Experience
-                </p>
-
-                <p>
-                    Gained experience through volunteering
-                    activities in a cultural and educational
-                    environment.
-                </p>
-            </article>
-
         </div>
-
     </section>
-
-
-    <!-- PERSONAL SKILLS -->
-
-    <section class="about-section">
-
-        <p class="greeting">MY STRENGTHS</p>
-        <h2>Personal Skills</h2>
-
-        <div class="skill-tags">
-            <span>Leadership</span>
-            <span>Teamwork</span>
-            <span>Communication</span>
-            <span>Organization</span>
-            <span>Time Management</span>
-            <span>Event Coordination</span>
-            <span>Problem-Solving</span>
-            <span>Adaptability</span>
-        </div>
-
-    </section>
-
-
-    <!-- FUTURE GOALS -->
-
-    <section class="about-hero future-section">
-
-        <p class="greeting">LOOKING AHEAD</p>
-
-        <h2>My Future in Technology</h2>
-
-        <p>
-            My goal is to become a cybersecurity specialist,
-            gain experience with different companies and
-            use technology to solve real-world problems.
-
-            I believe that continuous learning, teamwork
-            and meaningful experiences are essential
-            for personal and professional growth.
-        </p>
-
-    </section>
-
 </main>
-
 
 <footer>
     <p>© 2026 Gullu Shirinova. All rights reserved.</p>
-
-    <a href="https://github.com/GulluShirinova">
-        GitHub
-    </a>
+    <a href="https://github.com/GulluShirinova">GitHub</a>
 </footer>
 
 <script src="script.js"></script>
-
 </body>
 </html>
