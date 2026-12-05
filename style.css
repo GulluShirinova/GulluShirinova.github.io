@@ -284,6 +284,11 @@ footer a {
     gap: 16px;
 }
 
+.achievement-grid[hidden],
+.achievement-room[hidden] {
+    display: none;
+}
+
 .achievement-badge {
     display: flex;
     min-height: 132px;
@@ -317,6 +322,172 @@ footer a {
 .achievement-badge h3 span {
     color: #c2bfd0;
     font-size: 16px;
+}
+
+.achievement-room {
+    display: grid;
+    gap: 18px;
+    padding: clamp(17px, 3vw, 26px);
+    border: 1px solid #51406d;
+    border-radius: 14px;
+    background:
+        radial-gradient(ellipse at 50% 0%, #482b6955, transparent 62%),
+        #11111b;
+}
+
+.achievement-room-heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.achievement-room-heading > p:first-child {
+    color: #e5dcf2;
+    font-size: 15px;
+}
+
+.achievement-room-count {
+    color: #c49aff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.achievement-artifacts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.achievement-artifact {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    min-height: 184px;
+    justify-items: center;
+    align-content: center;
+    gap: 9px;
+    padding: 18px 14px;
+    overflow: hidden;
+    border: 1px solid #51406d;
+    border-radius: 10px;
+    background: linear-gradient(155deg, #211a32, #171722 74%);
+    color: #ffffff;
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.achievement-artifact::before {
+    position: absolute;
+    inset: 8px;
+    border: 1px solid #c49aff12;
+    border-radius: 7px;
+    content: "";
+    pointer-events: none;
+}
+
+.achievement-artifact:hover {
+    transform: translateY(-3px);
+    border-color: #a77be8;
+}
+
+.achievement-artifact:focus-visible,
+.achievement-artifact[aria-pressed="true"] {
+    outline: 3px solid #e1ccff;
+    outline-offset: 3px;
+}
+
+.achievement-artifact[aria-pressed="true"] {
+    border-color: #c49aff;
+    box-shadow: inset 0 0 0 1px #c49aff55, 0 0 22px #a77be822;
+}
+
+.achievement-artifact-sigil {
+    display: grid;
+    width: 52px;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid #a77be8;
+    border-radius: 50%;
+    background: #302342;
+    color: #e1ccff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.achievement-artifact.is-viewed .achievement-artifact-sigil {
+    border-color: #e1ccff;
+    background: #49326a;
+    box-shadow: 0 0 18px #c49aff55;
+    animation: artifact-reveal 360ms ease-out;
+}
+
+.achievement-artifact-kind {
+    color: #b7a9cd;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.achievement-artifact-value {
+    color: #f0e5ff;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.achievement-artifact-name {
+    color: #c9c7d3;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.achievement-record {
+    min-height: 124px;
+    padding: 20px;
+    border: 1px solid #393047;
+    border-radius: 9px;
+    background: #171722;
+}
+
+.achievement-record.is-revealing {
+    animation: record-reveal 240ms ease-out;
+}
+
+.achievement-record .achievement-badge {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.achievement-record .achievement-badge p {
+    color: #c9c7d3;
+}
+
+.achievement-record-prompt {
+    color: #b9b9c8;
+}
+
+.achievement-room-note {
+    color: #9999aa;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+@keyframes artifact-reveal {
+    0% { transform: scale(0.86); }
+    70% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+@keyframes record-reveal {
+    from { opacity: 0.6; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .achievement-badge p,
@@ -360,6 +531,10 @@ footer a {
     border-color: #a77be8;
     background: #302342;
     color: #ffffff;
+}
+
+.skill-option.is-explored {
+    box-shadow: inset 0 -2px 0 #c49aff88;
 }
 
 .filter-button:focus-visible,
@@ -433,6 +608,160 @@ footer a:focus-visible {
     font-weight: 600;
 }
 
+.journey-map[hidden] {
+    display: none;
+}
+
+.journey-map {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+    gap: 20px 24px;
+    padding: 24px;
+    overflow: hidden;
+    border: 1px solid #51406d;
+    border-radius: 14px;
+    background-color: #11111b;
+    background-image:
+        linear-gradient(#c49aff0a 1px, transparent 1px),
+        linear-gradient(90deg, #c49aff0a 1px, transparent 1px),
+        radial-gradient(ellipse at 18% 0%, #39275355, transparent 58%);
+    background-size: 28px 28px, 28px 28px, auto;
+}
+
+.journey-map-label {
+    grid-column: 1 / -1;
+    color: #d1b7ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.journey-map-route {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.journey-map-stop[hidden] {
+    display: none;
+}
+
+.journey-map-node {
+    position: relative;
+    display: grid;
+    width: 100%;
+    min-height: 126px;
+    align-content: start;
+    justify-items: start;
+    gap: 8px;
+    padding: 13px;
+    border: 1px solid #393047;
+    border-radius: 9px;
+    background: #171722eF;
+    color: #f5f0ff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.journey-map-node:hover {
+    transform: translateY(-2px);
+    border-color: #a77be8;
+}
+
+.journey-map-node[aria-pressed="true"] {
+    border-color: #c49aff;
+    background: #302342;
+    box-shadow: inset 0 0 0 1px #c49aff55;
+}
+
+.journey-map-node:focus-visible {
+    outline: 3px solid #e1ccff;
+    outline-offset: 3px;
+}
+
+.journey-map-node-topline {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.journey-map-marker {
+    display: grid;
+    width: 28px;
+    aspect-ratio: 1;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid #a77be8;
+    border-radius: 50%;
+    color: #e1ccff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.journey-map-category,
+.journey-map-date {
+    color: #b7a9cd;
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+.journey-map-node-title {
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.journey-map-detail {
+    align-self: stretch;
+    min-height: 180px;
+    padding: 20px;
+    border: 1px solid #51406d;
+    border-radius: 10px;
+    background: #171722f2;
+    animation: map-detail-arrive 220ms ease-out;
+}
+
+.journey-map-detail > p {
+    color: #c9c7d3;
+}
+
+.journey-map-detail .timeline-entry {
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.journey-map-detail .timeline-entry h3 {
+    font-size: 22px;
+}
+
+.journey-map-detail .timeline-entry p {
+    color: #c9c7d3;
+}
+
+.journey-map-progress {
+    grid-column: 1 / -1;
+    color: #d1b7ff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@keyframes map-detail-arrive {
+    from { opacity: 0.65; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 .experience-place {
     margin-bottom: 8px;
     color: #c49aff !important;
@@ -462,7 +791,16 @@ footer a:focus-visible {
     padding: 24px;
     border: 1px solid #302d3c;
     border-radius: 12px;
-    background: #14141e;
+    background:
+        radial-gradient(ellipse at 12% 0%, #39275333, transparent 56%),
+        #14141e;
+}
+
+.skill-explorer-count {
+    margin: -10px 0 16px;
+    color: #c49aff;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .skill-categories {
@@ -479,6 +817,15 @@ footer a:focus-visible {
     min-height: 148px;
     padding: 20px;
     border-left: 1px solid #393047;
+}
+
+.skill-detail.is-updating {
+    animation: skill-detail-reveal 220ms ease-out;
+}
+
+@keyframes skill-detail-reveal {
+    from { opacity: 0.65; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .detail-label {
@@ -688,6 +1035,25 @@ footer a:focus-visible {
         font-size: 25px;
     }
 
+    .journey-map {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 18px;
+    }
+
+    .journey-map-route {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .journey-map-label,
+    .journey-map-progress {
+        grid-column: 1;
+    }
+
+    .journey-map-detail {
+        min-height: 0;
+    }
+
     .about-hero h1,
     .about-hero h2 {
         font-size: 29px;
@@ -699,6 +1065,14 @@ footer a:focus-visible {
 
     .achievement-badge {
         min-height: 108px;
+    }
+
+    .achievement-artifacts {
+        grid-template-columns: 1fr;
+    }
+
+    .achievement-artifact {
+        min-height: 138px;
     }
 
     .skill-explorer {
@@ -748,6 +1122,28 @@ footer a:focus-visible {
         gap: 7px;
     }
 
+    .journey-map {
+        gap: 13px;
+        padding: 13px;
+    }
+
+    .journey-map-route {
+        gap: 8px;
+    }
+
+    .journey-map-node {
+        min-height: 118px;
+        padding: 10px;
+    }
+
+    .journey-map-node-title {
+        font-size: 12px;
+    }
+
+    .journey-map-detail {
+        padding: 16px;
+    }
+
     .filter-button,
     .skill-option {
         padding-right: 11px;
@@ -761,5 +1157,7 @@ footer a:focus-visible {
     *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }

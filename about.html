@@ -41,8 +41,8 @@
     </section>
 
     <section class="about-section" aria-labelledby="achievements-title">
-        <p class="greeting">MILESTONES</p>
-        <h2 id="achievements-title">Academic Achievements</h2>
+        <p class="greeting">ACADEMIC RECORDS</p>
+        <h2 id="achievements-title">Achievement Room</h2>
         <div class="achievement-grid">
             <article class="achievement-badge">
                 <span class="badge-mark" aria-hidden="true">01</span>
@@ -57,6 +57,17 @@
                 <div><h3>1st Place</h3><p>National Graduation Examination Ranking</p></div>
             </article>
         </div>
+        <div class="achievement-room" id="achievement-room" hidden>
+            <div class="achievement-room-heading">
+                <p>Select a record to inspect its verified details.</p>
+                <p class="achievement-room-count" id="achievement-room-count" aria-live="polite">No records viewed yet.</p>
+            </div>
+            <div class="achievement-artifacts" id="achievement-artifacts" role="group" aria-label="Academic achievement records"></div>
+            <article class="achievement-record" id="achievement-record" aria-live="polite" aria-atomic="true">
+                <p class="achievement-record-prompt">Choose one of the three academic records to view its details.</p>
+            </article>
+            <p class="achievement-room-note">Exploring a record only reveals its details. It does not add or change an academic achievement.</p>
+        </div>
     </section>
 
     <section class="about-section" id="journey" aria-labelledby="journey-title">
@@ -69,6 +80,15 @@
             <button type="button" class="filter-button" data-timeline-filter="volunteering" aria-pressed="false">Volunteering</button>
         </div>
         <p class="timeline-count" id="timeline-count" aria-live="polite">All education and experience entries are shown.</p>
+
+        <div class="journey-map" id="journey-map" hidden>
+            <p class="journey-map-label">SELECT A DESTINATION</p>
+            <ol class="journey-map-route" id="journey-map-route" aria-label="Career journey destinations"></ol>
+            <div class="journey-map-detail" id="journey-map-detail" aria-live="polite" aria-atomic="true">
+                <p>Select a destination to explore its details.</p>
+            </div>
+            <p class="journey-map-progress" id="journey-map-progress" aria-live="polite">0 of 10 destinations explored</p>
+        </div>
 
         <ol class="timeline-list" id="timeline-list">
             <li class="timeline-item" data-category="education">
@@ -153,11 +173,13 @@
     <section class="about-section" aria-labelledby="skills-title">
         <p class="greeting">A CLOSER LOOK</p>
         <h2 id="skills-title">Skill Explorer</h2>
+        <p class="skill-explorer-count" id="skill-explorer-count" aria-live="polite">Explore skills to reveal their details. No skills explored yet.</p>
         <div class="skill-explorer">
             <div class="skill-explorer-main">
                 <div class="skill-categories" role="group" aria-label="Skill categories" hidden>
-                    <button type="button" class="filter-button is-active" data-skill-filter="technical" aria-pressed="true">Technical</button>
-                    <button type="button" class="filter-button" data-skill-filter="personal" aria-pressed="false">Personal</button>
+                    <button type="button" class="filter-button is-active" data-skill-filter="technical" aria-pressed="true">Technical Skills</button>
+                    <button type="button" class="filter-button" data-skill-filter="academic" aria-pressed="false">Academic Skills</button>
+                    <button type="button" class="filter-button" data-skill-filter="personal" aria-pressed="false">Personal Skills</button>
                     <button type="button" class="filter-button" data-skill-filter="languages" aria-pressed="false">Languages</button>
                 </div>
                 <div class="skill-options" data-skill-category="technical" role="group" aria-label="Technical skills">
@@ -165,16 +187,22 @@
                     <button type="button" class="skill-option" data-skill-name="Microsoft Excel" data-skill-description="Working with formulas, functions, spreadsheets and data." aria-pressed="false">Microsoft Excel</button>
                     <button type="button" class="skill-option" data-skill-name="Microsoft Word" data-skill-description="Document creation and formatting." aria-pressed="false">Microsoft Word</button>
                     <button type="button" class="skill-option" data-skill-name="HTML & CSS" data-skill-description="Learning web development through practical portfolio projects." aria-pressed="false">HTML & CSS</button>
+                    <button type="button" class="skill-option" data-skill-name="JavaScript" data-skill-description="Explained the JavaScript program logic for the LEGO Mindstorms EV3 robotics project." aria-pressed="false">JavaScript</button>
+                </div>
+                <div class="skill-options" data-skill-category="academic" role="group" aria-label="Academic and project skills">
+                    <button type="button" class="skill-option" data-skill-name="Logic Gates & Transistors" data-skill-description="Collaborated in constructing an OR gate with transistors and worked with another team on an XOR gate." aria-pressed="false">Logic Gates & Transistors</button>
+                    <button type="button" class="skill-option" data-skill-name="Algorithm Instruction" data-skill-description="Explained the Square Algorithm to sixth-grade students during the Hour of Code activity." aria-pressed="false">Algorithm Instruction</button>
+                    <button type="button" class="skill-option" data-skill-name="EV3 Robotics" data-skill-description="Worked with color and gyroscope sensors on a LEGO Mindstorms EV3 line-following robot." aria-pressed="false">EV3 Robotics</button>
                 </div>
                 <div class="skill-options" data-skill-category="personal" role="group" aria-label="Personal skills">
-                    <button type="button" class="skill-option" data-skill-name="Leadership" data-skill-description="Listed among personal skills." aria-pressed="false">Leadership</button>
-                    <button type="button" class="skill-option" data-skill-name="Teamwork" data-skill-description="Listed among personal skills." aria-pressed="false">Teamwork</button>
-                    <button type="button" class="skill-option" data-skill-name="Communication" data-skill-description="Listed among personal skills." aria-pressed="false">Communication</button>
-                    <button type="button" class="skill-option" data-skill-name="Organization" data-skill-description="Listed among personal skills." aria-pressed="false">Organization</button>
-                    <button type="button" class="skill-option" data-skill-name="Time Management" data-skill-description="Listed among personal skills." aria-pressed="false">Time Management</button>
-                    <button type="button" class="skill-option" data-skill-name="Event Coordination" data-skill-description="Listed among personal skills." aria-pressed="false">Event Coordination</button>
-                    <button type="button" class="skill-option" data-skill-name="Problem-Solving" data-skill-description="Listed among personal skills." aria-pressed="false">Problem-Solving</button>
-                    <button type="button" class="skill-option" data-skill-name="Adaptability" data-skill-description="Listed among personal skills." aria-pressed="false">Adaptability</button>
+                    <button type="button" class="skill-option" data-skill-name="Leadership" data-skill-description="Served as team leader on academic projects and as HR Coordinator for Watchmen." aria-pressed="false">Leadership</button>
+                    <button type="button" class="skill-option" data-skill-name="Teamwork" data-skill-description="Collaborated with project teams on logic gates and supported students and teammates during activities." aria-pressed="false">Teamwork</button>
+                    <button type="button" class="skill-option" data-skill-name="Communication" data-skill-description="Narrated the OR gate section and explained the Square Algorithm to students." aria-pressed="false">Communication</button>
+                    <button type="button" class="skill-option" data-skill-name="Organization" data-skill-description="Helped organize an Hour of Code activity for 26 sixth-grade students." aria-pressed="false">Organization</button>
+                    <button type="button" class="skill-option" data-skill-name="Time Management" data-skill-description="Listed among personal skills in this portfolio; no specific example is described here." aria-pressed="false">Time Management</button>
+                    <button type="button" class="skill-option" data-skill-name="Event Coordination" data-skill-description="The Watchmen role includes team coordination and organizational activities; event coordination is also listed among personal skills." aria-pressed="false">Event Coordination</button>
+                    <button type="button" class="skill-option" data-skill-name="Problem-Solving" data-skill-description="Contributed ideas to improve the LEGO Mindstorms EV3 program." aria-pressed="false">Problem-Solving</button>
+                    <button type="button" class="skill-option" data-skill-name="Adaptability" data-skill-description="Listed among personal skills in this portfolio; no specific example is described here." aria-pressed="false">Adaptability</button>
                 </div>
                 <div class="skill-options" data-skill-category="languages" role="group" aria-label="Languages">
                     <button type="button" class="skill-option" data-skill-name="Azerbaijani" data-skill-description="Native" aria-pressed="false">Azerbaijani</button>
