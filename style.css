@@ -56,6 +56,8 @@ header {
 .hero {
     min-height: 80vh;
     display: flex;
+    justify-content: space-between;
+    gap: clamp(32px, 6vw, 80px);
     align-items: center;
     padding: 80px 10%;
     background: radial-gradient(
@@ -67,6 +69,17 @@ header {
 
 .hero-content {
     max-width: 750px;
+    flex: 1;
+}
+
+.hero-photo {
+    width: min(32vw, 340px);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 70%;
+    border: 3px solid #c49aff;
+    border-radius: 18px;
+    box-shadow: 0 0 0 8px #c49aff1a, 0 20px 50px #00000055;
 }
 
 .greeting {
@@ -142,6 +155,13 @@ footer a {
 
     .hero {
         padding: 60px 7%;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero-photo {
+        width: min(72vw, 300px);
     }
 
     .hero h1 {
