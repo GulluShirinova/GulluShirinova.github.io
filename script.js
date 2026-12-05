@@ -1,4 +1,240 @@
 (() => {
+	const overlayEl = document.querySelector("#cyber-terminal-overlay");
+	if (!overlayEl) return;
+
+	const outputEl = overlayEl.querySelector("#cyber-terminal-output");
+	const inputEl = overlayEl.querySelector("#cyber-terminal-input");
+	const skipButton = overlayEl.querySelector("#cyber-terminal-skip");
+	const siteSections = [...document.querySelectorAll("body > header, body > main, body > footer")];
+	const sessionKey = "io_portfolio_unlocked";
+	const secretB64 = "b3BlbjIwMjY=";
+	const commandsList = ["help", "ls", "cat", "hint", "pass", "clear", "skip"];
+	const files = {
+		"readme.md":
+			"# Tapşırıq\n" +
+			"Yekun şifrə 2 ayrı hissəyə bölünüb.\n" +
+			"1) Birinci hissə 'part1.txt' faylındadır.\n" +
+			"2) İkinci hissə 'part2.txt' faylındadır.\n" +
+			"Hər iki hissəni 'cat' ilə oxuyub aralarında boşluq qoymadan birləşdirin və daxil edin.",
+		"part1.txt": "1-ci hissə: open",
+		"part2.txt": "2-ci hissə: 2026"
+	};
+	const bootTimers = [];
+	const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+	const cmdHistory = [];
+	let historyIdx = -1;
+	let hintStep = 0;
+	let isUnlocking = false;
+
+	function addLine(text, type = "ok") {
+		const line = document.createElement("div");
+		line.className = `cyber-terminal-line cyber-terminal-line--${type}`;
+		line.textContent = text;
+		outputEl.append(line);
+		outputEl.scrollTop = outputEl.scrollHeight;
+	}
+
+	function verifyPass(candidate) {
+		try {
+			return btoa(candidate.trim().toLowerCase()) === secretB64;
+		} catch {
+			return false;
+		}
+	}
+
+	function setPortfolioInert(isInert) {
+		siteSections.forEach((section) => {
+			section.inert = isInert;
+			if (isInert) {
+				section.setAttribute("aria-hidden", "true");
+			} else {
+				section.removeAttribute("aria-hidden");
+			}
+		});
+		document.body.classList.toggle("cyber-terminal-open", isInert);
+	}
+
+	function closeOverlay() {
+		overlayEl.hidden = true;
+		overlayEl.classList.remove("cyber-terminal-is-unlocking");
+		setPortfolioInert(false);
+		document.querySelector("main")?.focus();
+	}
+
+	function unlockPortfolio(mode = "pass") {
+		if (isUnlocking) return;
+		isUnlocking = true;
+
+		try {
+			sessionStorage.setItem(sessionKey, "true");
+		} catch {
+			addLine("Sessiya yaddaşı əlçatan deyil; challenge bu səhifə üçün davam edir.", "warn");
+		}
+
+		addLine(
+			mode === "skip"
+				? "Bypass aktivləşdirildi. Portfolio açılır..."
+				: "Access granted! Şifrə təsdiqləndi. Portfolio açılır...",
+			"info"
+		);
+		inputEl.disabled = true;
+		skipButton.disabled = true;
+
+		const animationDelay = prefersReducedMotion.matches ? 0 : 450;
+		window.setTimeout(() => {
+			overlayEl.classList.add("cyber-terminal-is-unlocking");
+			window.setTimeout(closeOverlay, animationDelay);
+		}, animationDelay);
+	}
+
+	function runCommand(raw) {
+		const trimmed = raw.trim();
+		if (!trimmed || isUnlocking) return;
+
+		cmdHistory.unshift(trimmed);
+		historyIdx = -1;
+		addLine(`visitor@io:~$ ${trimmed}`, "command");
+
+		const parts = trimmed.split(/\s+/);
+		const command = parts[0].toLowerCase();
+		const argument = parts.slice(1).join(" ");
+
+		if (command === "help") {
+			addLine(
+				[
+					"Mövcud əmrlər:",
+					"  help              - Bu kömək menyusunu göstər",
+					"  ls                - Faylları göstər",
+					"  cat <fayl_adı>    - Faylı oxu (məs: cat readme.md)",
+					"  hint              - Əlavə ipucu al",
+					"  pass <şifrə>      - Birləşdirilmiş şifrəni yoxla (və ya birbaşa yaz)",
+					"  clear             - Ekranı təmizlə",
+					"  skip              - Oyunu keç və portfolionu aç"
+				].join("\n"),
+				"ok"
+			);
+		} else if (command === "ls") {
+			addLine(Object.keys(files).join("    "), "info");
+		} else if (command === "cat") {
+			if (!argument) {
+				addLine("İstifadə: cat <fayl_adı> (məs: cat readme.md)", "warn");
+			} else if (Object.hasOwn(files, argument)) {
+				addLine(files[argument], "ok");
+			} else {
+				addLine(`cat: ${argument}: Belə fayl tapılmadı.`, "error");
+			}
+		} else if (command === "hint") {
+			hintStep += 1;
+			if (hintStep === 1) {
+				addLine("İpucu 1/2: Əvvəl 'cat part1.txt' yazın.", "warn");
+			} else {
+				addLine("İpucu 2/2: Sonra 'cat part2.txt' yazın və iki nəticəni boşluqsuz birləşdirin.", "warn");
+			}
+		} else if (command === "pass") {
+			if (!argument) {
+				addLine("İstifadə: pass <şifrə>", "warn");
+			} else if (verifyPass(argument)) {
+				unlockPortfolio("pass");
+			} else {
+				addLine("Access denied: Şifrə yanlışdır. 'part1.txt' və 'part2.txt' fayllarını yoxlayın.", "error");
+			}
+		} else if (command === "clear") {
+			outputEl.replaceChildren();
+		} else if (command === "skip") {
+			unlockPortfolio("skip");
+		} else if (verifyPass(trimmed)) {
+			unlockPortfolio("pass");
+		} else {
+			addLine(`bash: ${command}: əmr tapılmadı. 'help' yazın.`, "error");
+		}
+	}
+
+	function runBootSequence() {
+		const boot = [
+			{ text: "[  0.014] Booting portfolio kernel v6.12-secure...", type: "muted", delay: 0 },
+			{ text: "[  0.190] Mounting virtual filesystem (/home/visitor)... [OK]", type: "ok", delay: 300 },
+			{ text: "[  0.420] Firewall status: ACTIVE — Şifrə 2 fayla bölünüb.", type: "warn", delay: 600 },
+			{ text: "Başlamaq üçün 'ls' və ya 'cat readme.md' yazın.\n", type: "info", delay: 900 }
+		];
+
+		boot.forEach((item, index) => {
+			const timer = window.setTimeout(() => {
+				if (isUnlocking || overlayEl.hidden) return;
+				addLine(item.text, item.type);
+				if (index === boot.length - 1) inputEl.focus();
+			}, item.delay);
+			bootTimers.push(timer);
+		});
+	}
+
+	inputEl.addEventListener("keydown", (event) => {
+		if (event.key === "Enter") {
+			runCommand(inputEl.value);
+			inputEl.value = "";
+		} else if (event.key === "ArrowUp") {
+			event.preventDefault();
+			if (historyIdx < cmdHistory.length - 1) {
+				historyIdx += 1;
+				inputEl.value = cmdHistory[historyIdx];
+			}
+		} else if (event.key === "ArrowDown") {
+			event.preventDefault();
+			if (historyIdx > 0) {
+				historyIdx -= 1;
+				inputEl.value = cmdHistory[historyIdx];
+			} else {
+				historyIdx = -1;
+				inputEl.value = "";
+			}
+		}
+	});
+
+	overlayEl.addEventListener("keydown", (event) => {
+		if (event.key !== "Tab") return;
+
+		if (document.activeElement === inputEl && !event.shiftKey) {
+			const value = inputEl.value.trim().toLowerCase();
+			const match = value && commandsList.find((command) => command.startsWith(value));
+			if (match) {
+				const completion = match + (match === "cat" || match === "pass" ? " " : "");
+				if (completion !== inputEl.value) {
+					event.preventDefault();
+					inputEl.value = completion;
+					return;
+				}
+			}
+		}
+
+		event.preventDefault();
+		if (document.activeElement === skipButton || event.shiftKey) {
+			if (document.activeElement === inputEl && event.shiftKey) skipButton.focus();
+			else inputEl.focus();
+		} else {
+			skipButton.focus();
+		}
+	});
+
+	skipButton.addEventListener("click", () => unlockPortfolio("skip"));
+	overlayEl.addEventListener("click", (event) => {
+		if (!event.target.closest("button")) inputEl.focus();
+	});
+
+	let alreadyUnlocked = false;
+	try {
+		alreadyUnlocked = sessionStorage.getItem(sessionKey) === "true";
+	} catch {
+		alreadyUnlocked = false;
+	}
+
+	if (!alreadyUnlocked) {
+		overlayEl.hidden = false;
+		setPortfolioInert(true);
+		inputEl.focus();
+		runBootSequence();
+	}
+})();
+
+(() => {
 	if (!document.querySelector("[data-challenge]")) return;
 
 	const aboutPage = document.querySelector(".about-page");
