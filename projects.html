@@ -53,12 +53,54 @@
         }
 
         .project-visual {
-            height: 190px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 65px;
-            background: linear-gradient(135deg, #29203d, #15121f);
+            margin: 0;
+            background: #211a32;
+        }
+
+        .project-visual img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+        }
+
+        .project-visual figcaption {
+            padding: 8px 14px;
+            color: #c9c7d3;
+            font-size: 12px;
+        }
+
+        .project-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .project-gallery--single {
+            grid-template-columns: 1fr;
+        }
+
+        .project-gallery figure {
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid #392d4b;
+            border-radius: 8px;
+            background: #211a32;
+        }
+
+        .project-gallery img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+
+        .project-gallery figcaption {
+            padding: 8px 10px;
+            color: #c9c7d3;
+            font-size: 12px;
+            line-height: 1.5;
         }
 
         .project-content {
@@ -195,9 +237,13 @@
 
         <article class="project-card">
 
-            <div class="project-visual">
-                ⚡
-            </div>
+            <figure class="project-visual">
+                <img
+                    src="images/projects/project%201/WhatsApp%20Image%202026-12-05%20at%2017.36.25%20(2).jpeg"
+                    alt="Breadboard circuit wired for testing basic logic gates"
+                >
+                <figcaption>Breadboard circuit used to build and test logic gates.</figcaption>
+            </figure>
 
             <div class="project-content">
 
@@ -210,6 +256,16 @@
                     computer hardware through constructing and testing
                     basic logic gates using transistors and electronic components.
                 </p>
+
+                <div class="project-gallery project-gallery--single">
+                    <figure>
+                        <img
+                            src="images/projects/project%201/WhatsApp%20Image%202026-12-05%20at%2017.36.25%20(1).jpeg"
+                            alt="Project team standing together in the electronics lab after their demonstration"
+                        >
+                        <figcaption>Project team after the hardware demonstration.</figcaption>
+                    </figure>
+                </div>
 
                 <h3>My Contributions</h3>
 
@@ -242,9 +298,13 @@
 
         <article class="project-card">
 
-            <div class="project-visual">
-                💻
-            </div>
+            <figure class="project-visual">
+                <img
+                    src="images/projects/project%202/WhatsApp%20Image%202026-12-05%20at%2017.36.25%20(6).jpeg"
+                    alt="Gullu presenting an Hour of Code lesson to students in a classroom"
+                >
+                <figcaption>Presenting an Hour of Code lesson to the class.</figcaption>
+            </figure>
 
             <div class="project-content">
 
@@ -257,6 +317,30 @@
                     to introduce school students to technology,
                     programming and algorithms through interactive activities.
                 </p>
+
+                <div class="project-gallery">
+                    <figure>
+                        <img
+                            src="images/projects/project%202/WhatsApp%20Image%202026-12-05%20at%2017.36.25%20(3).jpeg"
+                            alt="Hour of Code team members posing together"
+                        >
+                        <figcaption>Hour of Code team members.</figcaption>
+                    </figure>
+                    <figure>
+                        <img
+                            src="images/projects/project%202/WhatsApp%20Image%202026-12-05%20at%2017.36.25%20(4).jpeg"
+                            alt="Students gathered with Gullu during the classroom activity"
+                        >
+                        <figcaption>Students taking part in the classroom activity.</figcaption>
+                    </figure>
+                    <figure>
+                        <img
+                            src="images/projects/project%202/WhatsApp%20Image%202026-12-05%20at%2017.36.25%20(5).jpeg"
+                            alt="Gullu standing with a student during the Hour of Code visit"
+                        >
+                        <figcaption>Meeting with a student during the visit.</figcaption>
+                    </figure>
+                </div>
 
                 <h3>My Contributions</h3>
 
@@ -289,9 +373,13 @@
 
         <article class="project-card">
 
-            <div class="project-visual">
-                🤖
-            </div>
+            <figure class="project-visual">
+                <img
+                    src="images/projects/project%203/WhatsApp%20Image%202026-12-05%20at%2017.36.25%20(7).jpeg"
+                    alt="LEGO Mindstorms EV3 robot positioned on a black line-following track"
+                >
+                <figcaption>EV3 robot following the taped course.</figcaption>
+            </figure>
 
             <div class="project-content">
 
@@ -304,6 +392,16 @@
                     The objective was to develop a program that enables
                     a robot to detect and follow a predefined line.
                 </p>
+
+                <div class="project-gallery project-gallery--single">
+                    <figure>
+                        <img
+                            src="images/projects/project%203/WhatsApp%20Image%202026-12-05%20at%2017.36.25%20(8).jpeg"
+                            alt="LEGO Mindstorms EV3 robot navigating a multi-turn taped track"
+                        >
+                        <figcaption>EV3 robot navigating a multi-turn course.</figcaption>
+                    </figure>
+                </div>
 
                 <h3>My Contributions</h3>
 
